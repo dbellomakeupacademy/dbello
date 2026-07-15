@@ -1,6 +1,6 @@
-- [x] Read current UI file: page.jsx
-- [x] Refactor UI to luxury dark theme (bg-[#0A1229], gold #C9A24B, glassmorphism, typography)
-- [x] Ensure logic untouched (only className/structure changes)
-- [ ] Quick sanity check (JSX compiles)
-
+- [ ] Inspect `component/navbar.jsx` and identify theme-related styles
+- [ ] Update navbar UI to luxury skincare aesthetic (light blush background, rose accents, premium spacing, rounded elements)
+- [ ] Update desktop menu + underline hover colors
+- [ ] Update login/student pill buttons and mobile panel styling
+- [ ] Re-check file compiles and matches requested palette
 

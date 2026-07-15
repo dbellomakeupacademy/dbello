@@ -230,7 +230,7 @@ useEffect(() => {
 
       const user = await account.get();
 
-      if (user.email === "bnmiindia@gmail.com") {
+      if (user.email === "dbellomakeupacademy773@gmail.com") {
         setIsAdmin(true);
       }
 

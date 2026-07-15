@@ -16,15 +16,15 @@ export default function AdminSelect() {
       route: "/admin/website",
       label: "Content Panel",
     },
-    {
-      title: "Admin Management",
-      description:
-        "Manage users, dashboards, reports, and system control.",
-      image:
-        "https://images.unsplash.com/photo-1551836022-d5d88e9218df",
-      route: "/admin/dashboard",
-      label: "Control Panel",
-    },
+    // {
+    //   title: "Admin Management",
+    //   description:
+    //     "Manage users, dashboards, reports, and system control.",
+    //   image:
+    //     "https://images.unsplash.com/photo-1551836022-d5d88e9218df",
+    //   route: "/admin/dashboard",
+    //   label: "Control Panel",
+    // },
   ];
 
   return (
@@ -43,7 +43,7 @@ export default function AdminSelect() {
         }
       `}</style>
 
-      <div className="absolute inset-0 bg-[radial-gradient(#C9A24B_1px,transparent_1px)] bg-size-[70px_70px] opacity-[0.03]" />
+      <div className="absolute inset-0 bg-[radial-gradient(#C9A24B_1px,transparent_1px)] bg-size-[70px_70px] opacity-[0.03] " />
       <div className="absolute -top-24 left-1/2 h-162.5 w-162.5 -translate-x-1/2 rounded-full bg-[#C9A24B]/15 blur-[170px]" />
       <div className="absolute bottom-0 left-0 h-120 w-120 rounded-full bg-linear-to-r from-[#C9A24B]/20 to-transparent blur-[140px]" />
       <div className="absolute right-0 top-1/3 h-110 w-110 rounded-full bg-linear-to-l from-[#C9A24B]/15 to-transparent blur-[140px]" />
@@ -56,7 +56,7 @@ export default function AdminSelect() {
           </div>
 
           <h1 className="bnmi-font-display text-4xl font-black leading-tight text-[#FBF9F4] md:text-6xl">
-            BNMI Administration
+            D BELLO MAKEUP Administration
           </h1>
 
           <p className="bnmi-font-body mx-auto mt-5 max-w-2xl text-base leading-8 text-[#D5D8E3] md:text-lg">
@@ -64,14 +64,21 @@ export default function AdminSelect() {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
+
+        <div
+  className={`grid gap-8 ${
+    cards.length === 1
+      ? "grid-cols-1 place-items-center"
+      : "grid-cols-1 md:grid-cols-2"
+  }`}
+>
 
           {cards.map((card) => (
             <button
               key={card.title}
               type="button"
               onClick={() => router.push(card.route)}
-              className="group relative overflow-hidden rounded-[40px] border border-white/10 bg-white/5 text-left shadow-[0_30px_120px_rgba(201,162,75,0.10)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-2 hover:border-[#C9A24B]/35 hover:shadow-[0_35px_130px_rgba(201,162,75,0.16)]"
+              className="group relative w-full max-w-[580px] overflow-hidden rounded-[40px] border border-white/10 bg-white/5 text-left shadow-[0_30px_120px_rgba(201,162,75,0.10)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-2 hover:border-[#C9A24B]/35 hover:shadow-[0_35px_130px_rgba(201,162,75,0.16)]"
             >
               <div className="absolute inset-0 bg-linear-to-br from-white/10 via-transparent to-[#C9A24B]/10 opacity-70" />
 

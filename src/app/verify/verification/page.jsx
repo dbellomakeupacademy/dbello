@@ -371,7 +371,7 @@ try {
               <h2 className="bnmi-font-display text-3xl font-bold text-[#C9A24B] mb-2">
                 Verified Student
               </h2>
-              <p className="bnmi-font-body text-[#D5D8E3]">Official BNMI Verification Certificate</p>
+              <p className="bnmi-font-body text-[#D5D8E3]">Official D BELLO MAKEUP Verification Certificate</p>
             </div>
 
             {/* STUDENT PROFILE */}

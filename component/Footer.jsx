@@ -31,6 +31,20 @@ const DATABASE_ID =
 
 const COLLECTION_ID = 'website'
 
+/* Shade-trail swatch tones — reused across the site as the brand's signature motif */
+const SHADE_TRAIL = [
+  '#F2DED0',
+  '#E7C6B4',
+  '#D9A98A',
+  '#C4876A',
+  '#B6704F',
+  '#8B5A45',
+  '#7A4A36',
+  '#9C6B4E',
+  '#DDB08F',
+  '#EAD1BE',
+]
+
 export default function Footer() {
 
   const footerRef = useRef(null)
@@ -81,6 +95,21 @@ export default function Footer() {
 
     if (!footerRef.current) return
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReducedMotion) {
+
+      gsap.set(
+        footerRef.current.querySelectorAll('.footer-anim'),
+        { opacity: 1, y: 0 }
+      )
+
+      return
+
+    }
+
     gsap.fromTo(
       footerRef.current.querySelectorAll(
         '.footer-anim'
@@ -112,24 +141,46 @@ export default function Footer() {
       className="
         relative
         overflow-hidden
-        bg-[#0A1229]
-        text-[#FBF9F4]
+        bg-[#1B1113]
+        text-[#F7EFE6]
       "
     >
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Manrope:wght@400;500;600;700&display=swap');
+
         .bnmi-font-display {
-          font-family: 'Playfair Display', Georgia, serif;
+          font-family: 'Fraunces', Georgia, serif;
+          font-optical-sizing: auto;
         }
-        
+
         .bnmi-font-body {
-          font-family: 'Inter', system-ui, sans-serif;
+          font-family: 'Manrope', system-ui, sans-serif;
+        }
+
+        .bnmi-glass-card {
+          background: rgba(247, 239, 230, 0.05);
+          border: 1px solid rgba(247, 239, 230, 0.08);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+        }
+
+        .bnmi-social-icon:focus-visible,
+        .bnmi-verify-btn:focus-visible,
+        .bnmi-footer-link:focus-visible {
+          outline: 2px solid #C08B6A;
+          outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .footer-anim {
+            opacity: 1 !important;
+            transform: none !important;
+          }
         }
       `}</style>
 
-      {/* BG GLOW */}
+      {/* BG GLOW — soft rose-gold radial glow */}
 
       <div
         className="
@@ -139,21 +190,39 @@ export default function Footer() {
           -translate-x-1/2
           w-[700px]
           h-[700px]
-          opacity-[0.08]
+          opacity-[0.12]
           blur-[160px]
           rounded-full
+          pointer-events-none
         "
         style={{
-          background: "radial-gradient(circle,#C9A24B 0%,transparent 70%)"
+          background: "radial-gradient(circle,#C08B6A 0%,transparent 70%)"
         }}
       />
 
-      {/* GRID */}
+      <div
+        className="
+          absolute
+          bottom-0
+          right-0
+          w-[500px]
+          h-[500px]
+          opacity-[0.10]
+          blur-[140px]
+          rounded-full
+          pointer-events-none
+        "
+        style={{
+          background: "radial-gradient(circle,#D7A98A 0%,transparent 70%)"
+        }}
+      />
+
+      {/* GRID — faint accent-colored grid texture */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(#C9A24B 1px, transparent 1px),linear-gradient(90deg,#C9A24B 1px, transparent 1px)",
+            "linear-gradient(#C08B6A 1px, transparent 1px),linear-gradient(90deg,#C08B6A 1px, transparent 1px)",
           backgroundSize: "70px 70px"
         }}
       />
@@ -189,14 +258,15 @@ export default function Footer() {
                 w-14
                 h-14
                 rounded-full
-                bg-[#C9A24B]
+                bg-[#C08B6A]
                 flex
                 items-center
                 justify-center
+                shadow-[0_10px_30px_rgba(192,139,106,0.25)]
               "
             >
               <GraduationCap
-                className="text-[#0A1229]"
+                className="text-[#1B1113]"
                 size={28}
               />
             </div>
@@ -207,8 +277,8 @@ export default function Footer() {
                 className="
                   bnmi-font-display
                   text-2xl
-                  font-black
-                  text-[#FBF9F4]
+                  font-semibold
+                  text-[#F7EFE6]
                 "
               >
                 AdvanceIndiaIT
@@ -216,9 +286,10 @@ export default function Footer() {
 
               <p
                 className="
-                  text-[#C9A24B]
+                  text-[#C08B6A]
                   font-semibold
                   text-sm
+                  bnmi-font-body
                 "
               >
                 Franchise Provider
@@ -233,13 +304,35 @@ export default function Footer() {
             className="
               bnmi-font-body
               mt-8
-              text-[#D5D8E3]
+              text-[#D9C7BE]
               leading-9
               text-[16px]
             "
           >
             {data.footerAboutText}
           </p>
+
+          {/* SHADE TRAIL — signature motif, doubles as a soft divider */}
+          <div className="flex items-center gap-2 mt-8">
+
+            {SHADE_TRAIL.map((tone, i) => (
+
+              <span
+                key={i}
+                className="
+                  w-3
+                  h-3
+                  rounded-full
+                  shrink-0
+                  ring-1
+                  ring-[#F7EFE6]/10
+                "
+                style={{ backgroundColor: tone }}
+              />
+
+            ))}
+
+          </div>
 
           {/* SOCIAL */}
           <div className="flex gap-4 mt-8">
@@ -255,22 +348,20 @@ export default function Footer() {
                 key={i}
                 href="#"
                 className="
+                  bnmi-social-icon
+                  bnmi-glass-card
                   w-14
                   h-14
                   rounded-full
-                  bg-white/5
-                  border
-                  border-white/10
                   flex
                   items-center
                   justify-center
-                  text-[#C9A24B]
-                  hover:bg-[#C9A24B]
-                  hover:text-[#0A1229]
-                  hover:border-[#C9A24B]
+                  text-[#C08B6A]
+                  hover:bg-[#C08B6A]
+                  hover:text-[#1B1113]
+                  hover:border-[#C08B6A]
                   transition-all
                   duration-300
-                  shadow-sm
                 "
               >
 
@@ -292,9 +383,9 @@ export default function Footer() {
             className="
               bnmi-font-display
               text-2xl
-              font-black
+              font-semibold
               mb-8
-              text-[#FBF9F4]
+              text-[#F7EFE6]
             "
           >
             About AdvanceindiaIT
@@ -304,28 +395,28 @@ export default function Footer() {
             className="
               bnmi-font-body
               space-y-5
-              text-[#D5D8E3]
+              text-[#D9C7BE]
               font-medium
             "
           >
 
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">
               About Us
             </li>
 
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">
               Franchise Registration
             </li>
 
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">
               Become A Teacher
             </li>
 
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">
               All Institutes
             </li>
 
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">
               Contact Us
             </li>
 
@@ -341,9 +432,9 @@ export default function Footer() {
             className="
               bnmi-font-display
               text-2xl
-              font-black
+              font-semibold
               mb-8
-              text-[#FBF9F4]
+              text-[#F7EFE6]
             "
           >
             Popular Courses
@@ -353,16 +444,16 @@ export default function Footer() {
             className="
               bnmi-font-body
               space-y-5
-              text-[#D5D8E3]
+              text-[#D9C7BE]
               font-medium
             "
           >
 
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">Development</li>
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">Arts & Design</li>
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">Visual Design</li>
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">Graphic Design</li>
-            <li className="hover:text-[#C9A24B] transition cursor-pointer">Digital Marketing</li>
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">Development</li>
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">Arts & Design</li>
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">Visual Design</li>
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">Graphic Design</li>
+            <li className="bnmi-footer-link hover:text-[#C08B6A] transition cursor-pointer">Digital Marketing</li>
 
           </ul>
 
@@ -376,9 +467,9 @@ export default function Footer() {
             className="
               bnmi-font-display
               text-2xl
-              font-black
+              font-semibold
               mb-8
-              text-[#FBF9F4]
+              text-[#F7EFE6]
             "
           >
             Contact Info
@@ -391,7 +482,7 @@ export default function Footer() {
 
               <MapPinned
                 className="
-                  text-[#C9A24B]
+                  text-[#C08B6A]
                   shrink-0
                   mt-1
                 "
@@ -399,7 +490,7 @@ export default function Footer() {
 
               <p
                 className="
-                  text-[#D5D8E3]
+                  text-[#D9C7BE]
                   leading-8
                 "
               >
@@ -413,7 +504,7 @@ export default function Footer() {
 
               <Phone
                 className="
-                  text-[#C9A24B]
+                  text-[#C08B6A]
                   shrink-0
                   mt-1
                 "
@@ -421,7 +512,7 @@ export default function Footer() {
 
               <p
                 className="
-                  text-[#D5D8E3]
+                  text-[#D9C7BE]
                 "
               >
                 {data.footerPhone}
@@ -434,7 +525,7 @@ export default function Footer() {
 
               <Mail
                 className="
-                  text-[#C9A24B]
+                  text-[#C08B6A]
                   shrink-0
                   mt-1
                 "
@@ -442,7 +533,7 @@ export default function Footer() {
 
               <p
                 className="
-                  text-[#D5D8E3]
+                  text-[#D9C7BE]
                 "
               >
                 {data.footerEmail}
@@ -462,9 +553,9 @@ export default function Footer() {
             className="
               bnmi-font-display
               text-2xl
-              font-black
+              font-semibold
               mb-8
-              text-[#FBF9F4]
+              text-[#F7EFE6]
             "
           >
             Verification
@@ -473,7 +564,7 @@ export default function Footer() {
           <p
             className="
               bnmi-font-body
-              text-[#D5D8E3]
+              text-[#D9C7BE]
               leading-9
             "
           >
@@ -487,18 +578,22 @@ export default function Footer() {
 
             <button
               className="
+                bnmi-verify-btn
+                bnmi-font-body
                 mt-8
                 w-full
-                bg-[#C9A24B]
-                hover:bg-[#d4b05a]
-                text-[#0A1229]
+                bg-[#C08B6A]
+                hover:bg-[#D7A98A]
+                text-[#1B1113]
                 py-5
                 rounded-2xl
                 font-bold
+                tracking-wide
                 transition-all
                 duration-300
-                shadow-[0_10px_30px_rgba(201,162,75,0.25)]
-                hover:shadow-[0_15px_40px_rgba(201,162,75,0.35)]
+                shadow-[0_10px_30px_rgba(192,139,106,0.25)]
+                hover:shadow-[0_15px_40px_rgba(192,139,106,0.4)]
+                hover:-translate-y-0.5
               "
             >
               STUDENT VERIFICATION
@@ -517,10 +612,10 @@ export default function Footer() {
           relative
           z-10
           border-t
-          border-white/10
+          border-[#F7EFE6]/10
           py-7
           text-center
-          text-[#D5D8E3]
+          text-[#B79E92]
           text-sm
           bnmi-font-body
         "

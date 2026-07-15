@@ -46,31 +46,32 @@ export default function StatsSection() {
       number: 7687,
       title: 'Total Institute',
       icon: <BookOpen size={28} />,
-      bg: 'bg-[#C9A24B]/15',
-      iconColor: 'text-[#C9A24B]',
+      bg: 'bg-[#C08B6A]/15',
+      iconColor: 'text-[#C08B6A]',
     },
     {
       number: 1235,
       title: 'Total Course',
       icon: <GraduationCap size={28} />,
-      bg: 'bg-[#C9A24B]/15',
-      iconColor: 'text-[#C9A24B]',
+      bg: 'bg-[#C08B6A]/15',
+      iconColor: 'text-[#C08B6A]',
     },
     {
       number: 151053,
       title: 'Total Student',
       icon: <Users size={28} />,
-      bg: 'bg-[#C9A24B]/15',
-      iconColor: 'text-[#C9A24B]',
+      bg: 'bg-[#C08B6A]/15',
+      iconColor: 'text-[#C08B6A]',
     },
     {
       number: 19728,
       title: 'Reviews',
       icon: <Star size={28} />,
-      bg: 'bg-[#C9A24B]/15',
-      iconColor: 'text-[#C9A24B]',
+      bg: 'bg-[#C08B6A]/15',
+      iconColor: 'text-[#C08B6A]',
     },
   ]
+
 
   return (
     <section
@@ -78,7 +79,7 @@ export default function StatsSection() {
         relative
         z-20
         w-full
-        bg-[#0A1229]
+        bg-[#1B1113]
         px-4
         md:px-10
         py-20
@@ -86,33 +87,96 @@ export default function StatsSection() {
     >
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
+
         .bnmi-font-display {
-          font-family: 'Playfair Display', Georgia, serif;
+          font-family: 'Fraunces', Georgia, serif;
+          font-optical-sizing: auto;
         }
-        
+
         .bnmi-font-body {
-          font-family: 'Inter', system-ui, sans-serif;
+          font-family: 'Manrope', system-ui, sans-serif;
+        }
+
+        @keyframes heroFade {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heroFade {
+          animation: heroFade .8s cubic-bezier(.2,.9,.3,1) both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .heroFade { animation: none !important; }
+        }
+
+        .glass-card {
+          backdrop-filter: blur(18px);
+          background: rgba(247,239,230,0.05);
+          border: 1px solid rgba(247,239,230,0.08);
         }
       `}</style>
 
-      {/* GOLD GLOW */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full opacity-[0.08] blur-[170px] pointer-events-none"
-        style={{
-          background: "radial-gradient(circle,#C9A24B 0%,transparent 70%)"
-        }}
+
+      {/* SHADE TRAIL (signature motif) */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden>
+        <div className="relative w-[420px] h-[420px] opacity-[0.35]">
+          {[
+            '#F2DED0',
+            '#E7C6B4',
+            '#D9A98A',
+            '#C4876A',
+            '#B6704F',
+            '#8B5A45',
+            '#7A4A36',
+            '#9C6B4E',
+            '#DDB08F',
+            '#EAD1BE',
+          ].map((color, i, arr) => {
+            const angle = (360 / arr.length) * i
+            const radius = 420 / 2 - 18
+            return (
+              <div
+                key={color + i}
+                className="absolute top-1/2 left-1/2"
+                style={{ transform: `rotate(${angle}deg)` }}
+              >
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    top: -radius,
+                    left: -9,
+                    width: 18,
+                    height: 18,
+                    background: color,
+                    border: '2px solid rgba(247,239,230,0.18)',
+                    boxShadow: '0 4px 12px rgba(0,0,0,.35)',
+                  }}
+                />
+              </div>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* ROSE-GOLD ATMOSPHERE */}
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full opacity-[0.08] blur-[170px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle,#C08B6A 0%,transparent 70%)' }}
       />
 
-      {/* GRID */}
+      {/* GRID TEXTURE */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(#C9A24B 1px, transparent 1px),linear-gradient(90deg,#C9A24B 1px, transparent 1px)",
-          backgroundSize: "70px 70px"
+            'linear-gradient(#C08B6A 1px, transparent 1px),linear-gradient(90deg,#C08B6A 1px, transparent 1px)',
+          backgroundSize: '70px 70px',
         }}
       />
+
+
 
       <div
         ref={sectionRef}

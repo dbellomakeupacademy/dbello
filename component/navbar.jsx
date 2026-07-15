@@ -9,9 +9,23 @@ import { Menu, X, ChevronDown, GraduationCap } from 'lucide-react'
 const DATABASE_ID = process.env.NEXT_PUBLIC_APPWRITE_DATABASE_ID
 const WEBSITE_COLLECTION = 'website'
 
+// Design tokens (reuse everywhere; no new colors/fonts/motifs)
+const TOKENS = {
+  bgDeep: '#1B1113',
+  bgElevated: 'rgba(247,239,230,0.05)',
+  bgElevatedBorder: 'rgba(247,239,230,0.08)',
+  accent: '#C08B6A',
+  accentHover: '#D7A98A',
+  textPrimary: '#F7EFE6',
+  textSecondary: '#D9C7BE',
+  textTertiary: '#B79E92',
+  shadeTones: ['#F2DED0', '#E7C6B4', '#D9A98A', '#C4876A', '#B6704F', '#8B5A45', '#7A4A36', '#9C6B4E', '#DDB08F', '#EAD1BE'],
+}
+
 export default function Navbar() {
   const [navbarData, setNavbarData] = useState(null)
   const [menuOpen, setMenuOpen] = useState(false)
+
 
   /* ---------------- FETCH CMS DATA ---------------- */
   useEffect(() => {
@@ -41,37 +55,39 @@ export default function Navbar() {
 <header className="bnmi-font-body fixed top-0 left-0 w-full z-50">
 
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
 
     .bnmi-font-display{
-      font-family:'Playfair Display',Georgia,serif;
+      font-family:'Fraunces', Georgia, serif;
+      font-optical-sizing:auto;
     }
 
     .bnmi-font-body{
-      font-family:'Inter',system-ui,sans-serif;
+      font-family:'Manrope', system-ui, sans-serif;
     }
 
     .navbar-glass{
-      background:rgba(10,18,41,.92);
-      backdrop-filter:blur(22px);
-      border-bottom:1px solid rgba(255,255,255,.08);
+      background:${TOKENS.bgElevated};
+      backdrop-filter:blur(18px);
+      border:1px solid ${TOKENS.bgElevatedBorder};
     }
 
-    .gold-hover{
+    .accent-hover{
       transition:all .35s ease;
+      color:${TOKENS.textPrimary};
     }
 
-    .gold-hover:hover{
-      color:#C9A24B;
+    .accent-hover:hover{
+      color:${TOKENS.accentHover};
     }
 
-    .nav-btn{
-      transition:all .35s ease;
+    .btn-lift{
+      transition:transform .35s ease, box-shadow .35s ease, background-color .35s ease, border-color .35s ease, color .35s ease;
     }
 
-    .nav-btn:hover{
+    .btn-lift:hover{
       transform:translateY(-2px);
-      box-shadow:0 12px 30px rgba(201,162,75,.25);
+      box-shadow:0 18px 40px rgba(192,139,106,0.22);
     }
 
     .logo-hover{
@@ -82,14 +98,25 @@ export default function Navbar() {
       transform:scale(1.05);
     }
 
-    @media(prefers-reduced-motion:reduce){
-      .gold-hover,
-      .nav-btn,
+    .focus-ring{
+      outline:none;
+      box-shadow:0 0 0 3px rgba(192,139,106,0.25);
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .accent-hover,
+      .btn-lift,
       .logo-hover{
         transition:none!important;
       }
+      .heroFade{
+        animation:none!important;
+        transform:none!important;
+        opacity:1!important;
+      }
     }
   `}</style>
+
 
   {/* GOLD GLOW */}
 
@@ -97,17 +124,19 @@ export default function Navbar() {
     className="absolute inset-x-0 top-0 h-24 pointer-events-none opacity-20"
     style={{
       background:
-        "radial-gradient(circle at top,#C9A24B 0%,transparent 70%)",
+        `radial-gradient(circle at top,${TOKENS.accent} 0%,transparent 70%), radial-gradient(circle at 80% 10%, rgba(208,166,138,0.25) 0%, transparent 55%)`,
     }}
   />
 
   <div className="navbar-glass">
 
+
     {/* ================= TOP BAR START ================= */}
 
-    <div className="border-b border-[#C9A24B]/15">
+      <div className="border-b" style={{ borderColor: 'rgba(247,239,230,0.08)' }}>
 
   <div className="max-w-7xl mx-auto px-8 py-5">
+
 
     <div className="flex items-center justify-between">
 
@@ -141,7 +170,7 @@ export default function Navbar() {
           >
             <GraduationCap
               size={40}
-              className="text-[#C9A24B]"
+              className=""
             />
           </div>
 
@@ -159,12 +188,13 @@ export default function Navbar() {
             uppercase
             tracking-[0.35em]
             text-[11px]
-            text-[#C9A24B]
+            color: TOKENS.accent
             mb-3
           "
         >
           Excellence • Innovation • Success
         </span>
+
 
         <h1
           className="
@@ -177,7 +207,7 @@ export default function Navbar() {
             leading-tight
           "
         >
-          {navbarData?.topBarText || "ADVANCE INDIA IT"}
+          {navbarData?.topBarText || "D BELLO MAKEUP & SALON ACADEMY"}
         </h1>
 
       </div>
@@ -212,7 +242,7 @@ export default function Navbar() {
           >
             <GraduationCap
               size={40}
-              className="text-[#C9A24B]"
+              className=""
             />
           </div>
 
@@ -240,9 +270,9 @@ export default function Navbar() {
         <NavItem title="HOME" href="/" />
         <NavItem title="ABOUT" href="/aboutus" />
         <NavItem title="COURSES" href="/#courses" />
-        <NavItem title="CERTIFICATION" href="/certificate-demo" />
-        <NavItem title="VERIFICATION" href="/verify/verification" />
-        <NavItem title="FRANCHISE" href="/franchise/signup" />
+        {/* <NavItem title="CERTIFICATION" href="/certificate-demo" />
+        <NavItem title="VERIFICATION" href="/verify/verification" /> */}
+        {/* <NavItem title="FRANCHISE" href="/franchise/signup" /> */}
         <NavItem title="CONTACT" href="/contact" />
 
       </nav>
@@ -256,18 +286,27 @@ export default function Navbar() {
         <Link
           href="/login/institute"
           className="
-            gold-hover
-            text-[#FBF9F4]
-            font-medium
-            tracking-wide
-          "
+              nav-btn
+              px-7
+              py-3
+              rounded-full
+              border
+              border-[#C9A24B]
+              bg-[#C9A24B]
+              text-[#0A1229]
+              font-semibold
+              hover:bg-transparent
+              hover:text-[#C9A24B]
+              transition-all
+              duration-300
+            "
         >
           Login
         </Link>
 
         {/* STUDENT LOGIN */}
 
-        <Link href="/student/login">
+        {/* <Link href="/student/login">
 
           <button
             className="
@@ -289,7 +328,7 @@ export default function Navbar() {
             Student Login
           </button>
 
-        </Link>
+        </Link> */}
 
       </div>
 

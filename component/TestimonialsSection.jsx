@@ -64,56 +64,177 @@ export default function TestimonialsSection() {
       className="
         bnmi-font-body
         py-28
-        bg-[#0A1229]
+bg-[#1B1113]
         relative
         overflow-hidden
       "
     >
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-        .bnmi-font-display { font-family: 'Playfair Display', Georgia, serif; }
-        .bnmi-font-body { font-family: 'Inter', system-ui, sans-serif; }
+        :root{
+          --bg-deep:#1B1113;
+          --bg-elev:rgba(247,239,230,0.05);
+          --bg-elev-border:rgba(247,239,230,0.08);
+          --accent:#C08B6A;
+          --accent-hover:#D7A98A;
+          --text-primary:#F7EFE6;
+          --text-secondary:#D9C7BE;
+          --text-teriary:#B79E92;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
+
+        .bnmi-font-display{
+          font-family:'Fraunces',Georgia,serif;
+          font-optical-sizing:auto;
+        }
+
+        .bnmi-font-body{
+          font-family:'Manrope',system-ui,sans-serif;
+        }
 
         @keyframes bnmi-drift-slow {
           0%, 100% { transform: translate(0, 0); }
           50% { transform: translate(-3%, 3%); }
         }
-        .bnmi-arrow-btn {
-          transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+
+        @keyframes heroFade{
+          from{ opacity:0; transform:translateY(30px); }
+          to{ opacity:1; transform:translateY(0); }
         }
+
+        .heroFade{
+          animation:heroFade .8s cubic-bezier(.2,.9,.3,1) both;
+        }
+
+        .glass-card{
+          backdrop-filter:blur(18px);
+          background:rgba(247,239,230,.05);
+          border:1px solid rgba(247,239,230,.08);
+        }
+
+        .hero-btn{
+          transition:all .35s ease;
+        }
+
+        .hero-btn:hover{
+          transform:translateY(-3px);
+          box-shadow:0 15px 45px rgba(192,139,106,.35);
+        }
+
+        .search-box{
+          transition:.35s ease;
+        }
+
+        .search-box:focus-within{
+          border-color:#C08B6A;
+          box-shadow:0 0 0 1px rgba(192,139,106,.35);
+        }
+
+        @media (prefers-reduced-motion:reduce){
+          .heroFade{ animation:none!important; }
+        }
+
+        .bnmi-arrow-btn {
+          transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
         .bnmi-arrow-btn:hover {
-          transform: translateY(-50%) scale(1.06);
+          transform: translateY(-2px) scale(1.06);
+          box-shadow: 0 0 0 1px rgba(192,139,106,0.25), 0 18px 55px rgba(192,139,106,0.18);
+        }
+
+        .bnmi-arrow-btn:focus-visible{
+          outline: none;
+          box-shadow: 0 0 0 2px rgba(192,139,106,0.35), 0 0 0 6px rgba(192,139,106,0.12);
         }
       `}</style>
 
-      {/* AMBIENT GLOW */}
+
+      {/* SOFT ROSE-GOLD RADIAL GLOWS */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full opacity-[0.1] blur-[150px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #C9A24B, transparent 70%)', animation: 'bnmi-drift-slow 18s ease-in-out infinite' }}
+        className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full blur-[170px] opacity-[0.14] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(192,139,106,1) 0%, transparent 70%)',
+          animation: 'bnmi-drift-slow 18s ease-in-out infinite',
+        }}
       />
 
-      {/* FAINT GRID TEXTURE */}
+      <div
+        className="absolute -bottom-40 -right-40 w-[600px] h-[600px] rounded-full blur-[180px] opacity-[0.09] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(192,139,106,1) 0%, transparent 70%)',
+        }}
+      />
+
+      {/* FAINT ACCENT GRID TEXTURE */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(#C9A24B 1px, transparent 1px), linear-gradient(90deg, #C9A24B 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
+            'linear-gradient(rgba(192,139,106,1) 1px, transparent 1px), linear-gradient(90deg, rgba(192,139,106,1) 1px, transparent 1px)',
+          backgroundSize: '70px 70px',
         }}
       />
 
+
       {/* HEADING */}
 
-      <div className="relative z-10 text-center mb-16 px-6">
+      <div className="relative z-10 text-center mb-16 px-6 heroFade">
+        {/* SHADE TRAIL — signature motif */}
 
-        <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[#C9A24B] font-medium mb-5">
+        <div
+          className="absolute -top-20 left-1/2 -translate-x-1/2 pointer-events-none"
+          style={{ width: 420, height: 420 }}
+        >
+          {[
+            '#F2DED0',
+            '#E7C6B4',
+            '#D9A98A',
+            '#C4876A',
+            '#B6704F',
+            '#8B5A45',
+            '#7A4A36',
+            '#9C6B4E',
+            '#DDB08F',
+            '#EAD1BE',
+          ].map((color, i, arr) => {
+            const angle = (360 / arr.length) * i
+            const radius = 200
+
+            return (
+              <div
+                key={color + i}
+                className="absolute top-1/2 left-1/2"
+                style={{ transform: `rotate(${angle}deg)` }}
+              >
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    top: -radius,
+                    left: -7,
+                    width: 14,
+                    height: 14,
+                    background: color,
+                    border: '2px solid rgba(247,239,230,0.18)',
+                    boxShadow: '0 4px 12px rgba(0,0,0,.35)',
+                  }}
+                />
+              </div>
+            )
+          })}
+        </div>
+
+
+        <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)] font-medium mb-5">
           <Quote size={14} />
           Testimonials
         </span>
 
-        <h2 className="bnmi-font-display text-4xl md:text-6xl font-bold text-[#FBF9F4] leading-tight">
-          What Our <span className="text-[#C9A24B]">Students</span> <br />
+        <h2 className="bnmi-font-display text-4xl md:text-6xl font-bold text-[var(--text-primary)] leading-tight">
+          What Our <span className="text-[var(--accent)]">Students</span> <br />
           Have to Say
         </h2>
 
@@ -133,16 +254,20 @@ export default function TestimonialsSection() {
           w-12
           h-12
           rounded-full
-          bg-[#0F1936]
+          bg-[#1B1113]
           border
-          border-[#C9A24B]/25
+          border-[rgba(247,239,230,0.08)]
           shadow-xl
-          text-[#C9A24B]
+          text-[var(--accent)]
           flex
           items-center
           justify-center
-          hover:bg-[#C9A24B]
-          hover:text-[#0A1229]
+          hover:bg-[var(--accent-hover)]
+          hover:text-[#1B1113]
+          focus-visible:outline-none
+          focus-visible:ring-2
+          focus-visible:ring-[rgba(192,139,106,0.55)]
+          focus-visible:ring-offset-0
         "
       >
         <ChevronLeft size={22} />
@@ -162,16 +287,16 @@ export default function TestimonialsSection() {
           w-12
           h-12
           rounded-full
-          bg-[#0F1936]
+          bg-[#1B1113]
           border
-          border-[#C9A24B]/25
+          border-[rgba(247,239,230,0.08)]
           shadow-xl
-          text-[#C9A24B]
+          text-[var(--accent)]
           flex
           items-center
           justify-center
-          hover:bg-[#C9A24B]
-          hover:text-[#0A1229]
+          hover:bg-[var(--accent-hover)]
+          hover:text-[#1B1113]
         "
       >
         <ChevronRight size={22} />
@@ -191,11 +316,11 @@ export default function TestimonialsSection() {
 
         {/* LEFT FADE */}
 
-        <div className="absolute left-0 top-0 z-20 h-full w-24 bg-gradient-to-r from-[#0A1229] to-transparent pointer-events-none" />
+        <div className="absolute left-0 top-0 z-20 h-full w-24 bg-gradient-to-r from-[#1B1113] to-transparent pointer-events-none" />
 
         {/* RIGHT FADE */}
 
-        <div className="absolute right-0 top-0 z-20 h-full w-24 bg-gradient-to-l from-[#0A1229] to-transparent pointer-events-none" />
+        <div className="absolute right-0 top-0 z-20 h-full w-24 bg-gradient-to-l from-[#1B1113] to-transparent pointer-events-none" />
 
         {/* CONTINUOUS AUTO SLIDER */}
 

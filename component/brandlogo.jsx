@@ -17,6 +17,20 @@ const DATABASE_ID = "6a3f68390018f40d999e";
 const COLLECTION_ID = "brand_logos";
 const BUCKET_ID = process.env.NEXT_PUBLIC_APPWRITE_BUCKET_ID;
 
+/* Shade-trail swatch tones — reused across the site as the brand's signature motif */
+const SHADE_TRAIL = [
+  "#F2DED0",
+  "#E7C6B4",
+  "#D9A98A",
+  "#C4876A",
+  "#B6704F",
+  "#8B5A45",
+  "#7A4A36",
+  "#9C6B4E",
+  "#DDB08F",
+  "#EAD1BE",
+];
+
 export default function PremiumBrandSlider() {
 
   const [brands, setBrands] = useState([]);
@@ -69,19 +83,33 @@ export default function PremiumBrandSlider() {
         relative
         overflow-hidden
         py-28
-        bg-[#0A1229]
+        bg-[#1B1113]
       "
     >
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Manrope:wght@400;500;600;700&display=swap');
+
         .bnmi-font-display {
-          font-family: 'Playfair Display', Georgia, serif;
+          font-family: 'Fraunces', Georgia, serif;
+          font-optical-sizing: auto;
         }
-        
+
         .bnmi-font-body {
-          font-family: 'Inter', system-ui, sans-serif;
+          font-family: 'Manrope', system-ui, sans-serif;
+        }
+
+        .bnmi-glass-card {
+          background: rgba(247, 239, 230, 0.05);
+          border: 1px solid rgba(247, 239, 230, 0.08);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .bnmi-marquee {
+            animation: none !important;
+          }
         }
       `}</style>
 
@@ -95,12 +123,30 @@ export default function PremiumBrandSlider() {
           -translate-x-1/2
           w-[700px]
           h-[700px]
-          opacity-[0.08]
+          opacity-[0.12]
           blur-[160px]
           rounded-full
+          pointer-events-none
         "
         style={{
-          background: "radial-gradient(circle,#C9A24B 0%,transparent 70%)"
+          background: "radial-gradient(circle,#C08B6A 0%,transparent 70%)"
+        }}
+      />
+
+      <div
+        className="
+          absolute
+          bottom-0
+          right-0
+          w-[500px]
+          h-[500px]
+          opacity-[0.10]
+          blur-[140px]
+          rounded-full
+          pointer-events-none
+        "
+        style={{
+          background: "radial-gradient(circle,#D7A98A 0%,transparent 70%)"
         }}
       />
 
@@ -109,7 +155,7 @@ export default function PremiumBrandSlider() {
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(#C9A24B 1px, transparent 1px),linear-gradient(90deg,#C9A24B 1px, transparent 1px)",
+            "linear-gradient(#C08B6A 1px, transparent 1px),linear-gradient(90deg,#C08B6A 1px, transparent 1px)",
           backgroundSize: "70px 70px"
         }}
       />
@@ -118,14 +164,12 @@ export default function PremiumBrandSlider() {
 
       <div
         className="
+          bnmi-glass-card
           relative
           mb-16
           overflow-hidden
           border-y
-          border-white/10
-          bg-white/5
           py-5
-          backdrop-blur-xl
         "
       >
 
@@ -156,14 +200,21 @@ export default function PremiumBrandSlider() {
               "
             >
 
+              {/* SHADE-TRAIL MOTIF — swaps the generic star divider */}
               <span
                 className="
-                  text-2xl
-                  text-[#C9A24B]
+                  w-2.5
+                  h-2.5
+                  rounded-full
+                  shrink-0
+                  ring-1
+                  ring-[#F7EFE6]/10
                 "
-              >
-                ✦
-              </span>
+                style={{
+                  backgroundColor:
+                    SHADE_TRAIL[i % SHADE_TRAIL.length],
+                }}
+              />
 
               <h2
                 className="
@@ -172,20 +223,19 @@ export default function PremiumBrandSlider() {
                   text-2xl
                   font-semibold
                   tracking-wide
-                  text-[#FBF9F4]
+                  text-[#F7EFE6]
                 "
               >
-                BNMIINDIA.COM{" "}
+                DBELLOMAKEUP.IN{" "}
 
                 <span
                   className="
-                    text-[#C9A24B]
+                    text-[#C08B6A]
                   "
                 >
-                  BNMIINDIA.ORG
+                  DBELLOMAKEUP & SALON ACADEMY
                 </span>{" "}
 
-                ADVANCEINDIAIT.IN
               </h2>
 
             </div>
@@ -200,18 +250,15 @@ export default function PremiumBrandSlider() {
 
       <div
         className="
+          bnmi-glass-card
           relative
           mx-auto
           w-[96%]
           overflow-hidden
           rounded-[48px]
-          border
-          border-white/10
-          bg-white/5
-          backdrop-blur-2xl
           py-24
-          shadow-[0_20px_80px_rgba(201,162,75,0.08)]
-          hover:border-[#C9A24B]/30
+          shadow-[0_20px_80px_rgba(192,139,106,0.10)]
+          hover:border-[#C08B6A]/30
           transition-all
           duration-300
         "
@@ -228,8 +275,8 @@ export default function PremiumBrandSlider() {
             h-full
             w-52
             bg-gradient-to-r
-            from-[#0A1229]
-            via-[#0A1229]/90
+            from-[#1B1113]
+            via-[#1B1113]/90
             to-transparent
           "
         />
@@ -245,8 +292,8 @@ export default function PremiumBrandSlider() {
             h-full
             w-52
             bg-gradient-to-l
-            from-[#0A1229]
-            via-[#0A1229]/90
+            from-[#1B1113]
+            via-[#1B1113]/90
             to-transparent
           "
         />
@@ -277,7 +324,7 @@ export default function PremiumBrandSlider() {
                 w-20
                 bg-gradient-to-r
                 from-transparent
-                to-[#C9A24B]
+                to-[#C08B6A]
               "
             />
 
@@ -288,7 +335,7 @@ export default function PremiumBrandSlider() {
                 text-sm
                 font-bold
                 tracking-[0.5em]
-                text-[#C9A24B]
+                text-[#C08B6A]
               "
             >
               BRANDS WE WORK WITH
@@ -300,7 +347,7 @@ export default function PremiumBrandSlider() {
                 w-20
                 bg-gradient-to-l
                 from-transparent
-                to-[#C9A24B]
+                to-[#C08B6A]
               "
             />
 
@@ -344,6 +391,7 @@ export default function PremiumBrandSlider() {
                     damping: 16,
                   }}
                   className="
+                    bnmi-glass-card
                     group/card
                     relative
                     flex
@@ -352,13 +400,9 @@ export default function PremiumBrandSlider() {
                     items-center
                     justify-center
                     rounded-[34px]
-                    border
-                    border-white/10
-                    bg-white/5
-                    backdrop-blur-2xl
                     overflow-hidden
-                    shadow-[0_10px_40px_rgba(201,162,75,0.08)]
-                    hover:border-[#C9A24B]/30
+                    shadow-[0_10px_40px_rgba(192,139,106,0.10)]
+                    hover:border-[#C08B6A]/30
                     transition-all
                     duration-300
                   "
@@ -381,9 +425,9 @@ export default function PremiumBrandSlider() {
                         absolute
                         inset-0
                         bg-gradient-to-r
-                        from-[#C9A24B]/20
-                        via-[#C9A24B]/10
-                        to-[#C9A24B]/20
+                        from-[#C08B6A]/20
+                        via-[#C08B6A]/10
+                        to-[#C08B6A]/20
                         blur-3xl
                       "
                     />
@@ -396,7 +440,7 @@ export default function PremiumBrandSlider() {
                       absolute
                       inset-[1px]
                       rounded-[32px]
-                      bg-white/5
+                      bg-[#F7EFE6]/5
                     "
                   />
 

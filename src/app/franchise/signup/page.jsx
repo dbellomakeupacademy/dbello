@@ -231,7 +231,7 @@ export default function FranchiseSignup() {
           </h1>
 
           <p className="bnmi-font-body mx-auto mt-5 max-w-2xl text-base leading-8 text-[#D5D8E3] sm:text-lg">
-            Fill in your details to apply for a BNMI franchise and wait for admin approval.
+            Fill in your details to apply for a D BELLO MAKEUP franchise and wait for admin approval.
           </p>
         </div>
 

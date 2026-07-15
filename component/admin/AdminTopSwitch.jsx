@@ -81,7 +81,7 @@ export default function AdminSidebar() {
         {/* HEADER */}
         <div className="relative flex items-center justify-between border-b border-white/10 p-5">
           <h1 className="bnmi-font-display text-2xl font-black text-[#FBF9F4]">
-            BNMI Admin
+            D BELLO MAKEUPAdmin
           </h1>
 
           {/* CLOSE BUTTON (mobile) */}

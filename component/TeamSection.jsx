@@ -14,6 +14,83 @@ const COLLECTION_ID = "team";
 const BUCKET_ID =
   process.env.NEXT_PUBLIC_APPWRITE_BUCKET_ID;
 
+// Signature motif: shade trail (real swatch tones from the design system)
+const SHADE_SWATCHES = [
+  "#F2DED0",
+  "#E7C6B4",
+  "#D9A98A",
+  "#C4876A",
+  "#B6704F",
+  "#8B5A45",
+  "#7A4A36",
+  "#9C6B4E",
+  "#DDB08F",
+  "#EAD1BE",
+];
+
+function ShadeTrail({ size = 220 }) {
+  const radius = size / 2 - 10;
+
+  return (
+    <div
+      className="absolute pointer-events-none"
+      style={{
+        width: size,
+        height: size,
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+        opacity: 0.9,
+      }}
+    >
+      {SHADE_SWATCHES.map((color, i) => {
+        const angle = (360 / SHADE_SWATCHES.length) * i;
+
+        return (
+          <div
+            key={color + i}
+            className="absolute top-1/2 left-1/2"
+            style={{ transform: `rotate(${angle}deg)` }}
+          >
+            <div
+              className="absolute rounded-full"
+              style={{
+                top: -radius,
+                left: -8,
+                width: 16,
+                height: 16,
+                background: color,
+                border: "2px solid rgba(247,239,230,0.18)",
+                boxShadow: "0 4px 12px rgba(0,0,0,.35)",
+              }}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function ShadeStrip() {
+  return (
+    <div className="flex items-center justify-center gap-[2px]">
+      {SHADE_SWATCHES.slice(0, 6).map((c) => (
+        <span
+          key={c}
+          className="inline-block rounded-full"
+          style={{
+            width: 10,
+            height: 10,
+            background: c,
+            border: "1px solid rgba(247,239,230,0.18)",
+            boxShadow: "0 6px 16px rgba(0,0,0,.25)",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function TeamSlider() {
   const [team, setTeam] = useState([]);
 
@@ -34,11 +111,16 @@ export default function TeamSlider() {
   const loopTeam = team.length ? [...team, ...team, ...team] : [];
 
   // Once team data loads, start in the middle copy
+  // (defer setters to avoid react-hooks/set-state-in-effect lint violation)
   useEffect(() => {
-    if (team.length) {
+    if (!team.length) return;
+
+    const raf = requestAnimationFrame(() => {
       setInstant(true);
       setIndex(team.length);
-    }
+    });
+
+    return () => cancelAnimationFrame(raf);
   }, [team.length]);
 
   /* ===========================
@@ -169,17 +251,37 @@ export default function TeamSlider() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-[#0A1229] py-20 text-[#FBF9F4]">
+    <section className="relative overflow-hidden bg-[#1B1113] py-20 text-[#F7EFE6]">
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-        
-        .bnmi-font-display {
-          font-family: 'Playfair Display', Georgia, serif;
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
+
+        .bnmi-font-display{
+          font-family:'Fraunces',Georgia,serif;
+          font-optical-sizing:auto;
         }
-        
-        .bnmi-font-body {
-          font-family: 'Inter', system-ui, sans-serif;
+
+        .bnmi-font-body{
+          font-family:'Manrope',system-ui,sans-serif;
+        }
+
+        .glass-card{
+          backdrop-filter:blur(18px);
+          background:rgba(247,239,230,.05);
+          border:1px solid rgba(247,239,230,.08);
+        }
+
+        @keyframes heroFade{
+          from{ opacity:0; transform:translateY(30px); }
+          to{ opacity:1; transform:translateY(0); }
+        }
+
+        .heroFade{
+          animation:heroFade .8s cubic-bezier(.2,.9,.3,1) both;
+        }
+
+        @media(prefers-reduced-motion:reduce){
+          .heroFade{ animation:none!important; }
         }
 
         .team-slider-rail{
@@ -194,9 +296,15 @@ export default function TeamSlider() {
         }
 
         .team-arrow{
-          background: rgba(10,18,41,0.75);
-          border: 1px solid rgba(201,162,75,0.25);
-          backdrop-filter: blur(8px);
+          background: rgba(247,239,230,0.04);
+          border: 1px solid rgba(247,239,230,0.12);
+          backdrop-filter: blur(18px);
+        }
+
+        .team-arrow:focus-visible{
+          outline: none;
+          box-shadow: 0 0 0 2px rgba(192,139,106,.35), 0 0 0 4px rgba(247,239,230,.08);
+          border-color: rgba(192,139,106,.55);
         }
       `}</style>
 
@@ -204,16 +312,21 @@ export default function TeamSlider() {
 
       {/* BACKGROUND */}
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,162,75,0.08),transparent_65%)]" />
-
-      {/* GOLD GLOW */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full opacity-[0.08] blur-[170px] pointer-events-none"
-        style={{
-          background: "radial-gradient(circle,#C9A24B 0%,transparent 70%)"
-        }}
+      {/* ROSE-GOLD corner glows */}
+      <div
+        className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full blur-[170px] opacity-[0.14] pointer-events-none"
+        style={{ background: "radial-gradient(circle,#C08B6A 0%,transparent 70%)" }}
       />
 
-      {/* GRID */}
+      <div
+        className="absolute -bottom-40 -right-40 w-[600px] h-[600px] rounded-full blur-[180px] opacity-[0.09] pointer-events-none"
+        style={{ background: "radial-gradient(circle,#C08B6A 0%,transparent 70%)" }}
+      />
+
+      {/* Soft vignette glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(192,139,106,0.08),transparent_65%)]" />
+
+      {/* GRID texture */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -229,7 +342,7 @@ export default function TeamSlider() {
 
         {/* HEADING */}
 
-        <div className="text-center mb-14 relative z-10">
+        <div className="text-center mb-14 relative z-10 heroFade">
 
           <span className="inline-flex items-center gap-3 text-[#C9A24B] uppercase tracking-[0.28em] text-[11px] font-medium mb-6">
             <span className="w-10 h-[1px] bg-[#C9A24B]" />

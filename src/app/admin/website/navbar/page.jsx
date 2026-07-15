@@ -297,7 +297,7 @@ const saveNavbar = async () => {
                           text-center
                         "
                       >
-                        {form.topBarText || 'BNMI INDIA'}
+                        {form.topBarText || 'D BELLO MAKEUP '}
                       </h2>
 
                       {form.logoUrl && (

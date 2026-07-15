@@ -18,10 +18,73 @@ const DATABASE_ID =
 
 const COLLECTION_ID = "website";
 
+// Design tokens (must match hero.jsx)
+const COLORS = {
+  backgroundDeep: "#1B1113",
+  backgroundElevatedBorder: "rgba(247,239,230,0.08)",
+  backgroundElevated: "rgba(247,239,230,0.05)",
+  accentRoseGold: "#C08B6A",
+  accentHover: "#D7A98A",
+  textPrimary: "#F7EFE6",
+  textSecondary: "#D9C7BE",
+  textPlaceholder: "#B79E92",
+}
+
+const SHADE_SWATCHES = [
+  "#F2DED0",
+  "#E7C6B4",
+  "#D9A98A",
+  "#C4876A",
+  "#B6704F",
+  "#8B5A45",
+  "#7A4A36",
+  "#9C6B4E",
+  "#DDB08F",
+  "#EAD1BE",
+]
+
+function ShadeTrail({ size = 260 }) {
+  const radius = size / 2 - 10
+
+  return (
+    <div
+      className="absolute pointer-events-none opacity-[0.35]"
+      style={{ width: size, height: size }}
+    >
+      {SHADE_SWATCHES.map((color, i) => {
+        const angle = (360 / SHADE_SWATCHES.length) * i
+        return (
+          <div
+            key={color + i}
+            className="absolute top-1/2 left-1/2"
+            style={{ transform: `rotate(${angle}deg)` }}
+          >
+            <div
+              className="absolute rounded-full"
+              style={{
+                top: -radius,
+                left: -7,
+                width: 14,
+                height: 14,
+                background: color,
+                border: "2px solid rgba(247,239,230,0.18)",
+                boxShadow: "0 4px 12px rgba(0,0,0,.35)",
+              }}
+            />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+
+
 export default function StagesSection() {
   const [data, setData] = useState(null);
 
   const sectionRef = useRef(null);
+
 
   useEffect(() => {
     const fetchData = async () => {
@@ -80,23 +143,59 @@ export default function StagesSection() {
     <section className="relative min-h-screen overflow-hidden bg-[#0A1229] py-20">
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-        
-        .bnmi-font-display {
-          font-family: 'Playfair Display', Georgia, serif;
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
+
+        .bnmi-font-display{
+          font-family:'Fraunces',Georgia,serif;
+          font-optical-sizing:auto;
         }
-        
-        .bnmi-font-body {
-          font-family: 'Inter', system-ui, sans-serif;
+
+        .bnmi-font-body{
+          font-family:'Manrope',system-ui,sans-serif;
+        }
+
+        @keyframes heroFade{
+          from{ opacity:0; transform:translateY(30px); }
+          to{ opacity:1; transform:translateY(0); }
+        }
+
+        .heroFade{
+          animation:heroFade .8s cubic-bezier(.2,.9,.3,1) both;
+        }
+
+        .glass-card{
+          backdrop-filter:blur(18px);
+          background:rgba(247,239,230,.05);
+          border:1px solid rgba(247,239,230,.08);
+        }
+
+        @media(prefers-reduced-motion:reduce){
+          .heroFade{ animation:none!important; }
         }
       `}</style>
 
-      {/* BG */}
-      <div className="absolute inset-0 bg-[radial-gradient(#C9A24B_1px,transparent_1px)] bg-[size:70px_70px] opacity-[0.03]" />
+        {/* BG */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{
+          backgroundImage:
+            "linear-gradient(#C08B6A 1px, transparent 1px), linear-gradient(90deg,#C08B6A 1px, transparent 1px)",
+          backgroundSize: "70px 70px",
+        }} />
 
-      <div className="absolute -top-20 left-0 h-[500px] w-[500px] rounded-full bg-gradient-to-r from-[#C9A24B]/30 to-transparent blur-[140px]" />
 
-      <div className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-gradient-to-l from-[#C9A24B]/20 to-transparent blur-[140px]" />
+      <div
+        className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full blur-[170px] opacity-[0.14] pointer-events-none"
+        style={{
+          background: "radial-gradient(circle,#C08B6A 0%,transparent 70%)",
+        }}
+      />
+
+      <div
+        className="absolute -bottom-40 -right-40 w-[600px] h-[600px] rounded-full blur-[180px] opacity-[0.09] pointer-events-none"
+        style={{
+          background: "radial-gradient(circle,#C08B6A 0%,transparent 70%)",
+        }}
+      />
+
 
       <div
         ref={sectionRef}
@@ -118,7 +217,8 @@ export default function StagesSection() {
         <div className="relative flex h-screen items-center justify-start">
 
           {/* GLOW */}
-          <div className="absolute left-10 h-[650px] w-[650px] rounded-full bg-gradient-to-r from-[#C9A24B]/25 to-transparent blur-[140px]" />
+          <div className="absolute left-10 h-[650px] w-[650px] rounded-full bg-gradient-to-r from-[#C08B6A]/25 to-transparent blur-[140px]" />
+
 
           {/* CENTER IMAGE */}
           <motion.div
@@ -140,7 +240,8 @@ export default function StagesSection() {
               bg-white/5
               shadow-[0_30px_120px_rgba(201,162,75,0.1)]
               backdrop-blur-2xl
-              hover:border-[#C9A24B]/35
+              hover:border-[#C08B6A]/35
+
               transition-all
               duration-300
             "
@@ -231,8 +332,16 @@ export default function StagesSection() {
             />
           </motion.div>
 
-          {/* FLOATING CARD */}
+        {/* SHADE TRAIL (signature motif) */}
+          <div className="relative">
+            <div className="absolute -top-10 left-1/2 -translate-x-1/2">
+              <ShadeTrail size={320} />
+            </div>
+          </div>
+
+        {/* FLOATING CARD */}
           <motion.div
+
             initial={{
               opacity: 0,
               y: 40,
