@@ -129,7 +129,7 @@ export default function InstituteLogin() {
             <div>
               <div className="flex items-center justify-between">
                 <div className="px-6 py-3 rounded-full border border-[#F7EFE6]/15 bg-[#F7EFE6]/5 shadow-sm">
-                  <img src="/login-bg.jpg" alt="logo" className="h-8 object-contain" />
+                  <img src="/login-image.jpeg" alt="logo" className="h-8 object-contain" />
                 </div>
               </div>
 
@@ -217,7 +217,7 @@ export default function InstituteLogin() {
             <div className="absolute inset-0 bg-gradient-to-br from-[#3A2620] via-[#2A1A17] to-[#1B1113] rounded-l-[60px]" />
 
             <div className="relative h-full rounded-[36px] overflow-hidden shadow-2xl">
-              <img src="/login-bg.webp" alt="AIIt" className="w-full h-full object-cover" />
+              <img src="/login-bg.jpeg" alt="AIIt" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-black/20" />
 
               {/* Top badge */}

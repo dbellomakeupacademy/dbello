@@ -355,7 +355,7 @@ export default function MakeupHeroSection() {
 
           <h1 className="bnmi-font-display text-[#F7EFE6] text-5xl md:text-6xl xl:text-7xl font-semibold leading-[1.1] max-w-3xl pt-3">
             <span className="text-[#C08B6A]">
-              {activeSlide?.blueText || "Unveil"}
+              {activeSlide?.blueText || "D BELLO"}
             </span>
 
             <br />
@@ -364,18 +364,22 @@ export default function MakeupHeroSection() {
               style={{ display: "inline-block", transform: "translateY(14px)" }}
             >
               <WordTypingText
-                text={activeSlide?.title || "Your Most Radiant Skin Yet"}
-                wordDelay={420}
-                charSpeed={40}
+                text={activeSlide?.title || "MAKEUP STUDIOS & ACADEMY"}
+                wordDelay={400}
+                charSpeed={10}
               />
             </span>
           </h1>
 
           {/* DESCRIPTION */}
+           <p className="mt-8 text-[#e19507] text-2xl leading-9 max-w-2xl">
+            {activeSlide?.description ||
+              "MAKEUP || HAIR || SKIN."}
+          </p>
 
           <p className="mt-8 text-[#D9C7BE] text-lg leading-9 max-w-2xl">
             {activeSlide?.description ||
-              "Weightless, buildable coverage in shades made for every undertone. Formulated with skincare actives and finished by hand — for a complexion that looks like skin, only better."}
+              "D Bello Makeup Studios & Academy is a one-stop destination for all your beauty needs. From professional-grade products to expert guidance, we have everything you need to look and feel your best."}
           </p>
 
           {/* HIGHLIGHT BOX */}

@@ -149,7 +149,7 @@ export default function Navbar() {
           <img
             src={navbarData.logoUrl}
             alt="Logo"
-            className="h-20 w-auto object-contain"
+            className="h-20 w-auto object-cover rounded-full"
           />
 
         ) : (
@@ -207,7 +207,7 @@ export default function Navbar() {
             leading-tight
           "
         >
-          {navbarData?.topBarText || "D BELLO MAKEUP & SALON ACADEMY"}
+          {navbarData?.topBarText || "D BELLO MAKEUP STUDIOS & ACADEMY"}
         </h1>
 
       </div>
@@ -221,7 +221,7 @@ export default function Navbar() {
           <img
             src={navbarData.logoUrl}
             alt="Logo"
-            className="h-20 w-auto object-contain"
+            className="h-20 w-auto object-cover rounded-full"
           />
 
         ) : (

@@ -99,7 +99,7 @@ export default function AdminSidebar() {
 
         <MenuItem
           icon={<Image size={18} />}
-          label="Top Institute Section"
+          label="Top Student Section"
           href="/admin/website/services"
         />
 
