@@ -50,9 +50,21 @@ export default function Navbar() {
     fetchNavbar()
   }, [])
 
+
+  useEffect(() => {
+  const handleResize = () => {
+    if (window.innerWidth >= 1024) {
+      setMenuOpen(false)
+    }
+  }
+
+  window.addEventListener("resize", handleResize)
+  return () => window.removeEventListener("resize", handleResize)
+}, [])
+
   return (
 
-<header className="bnmi-font-body fixed top-0 left-0 w-full z-50">
+<header className="bnmi-font-body fixed top-0 left-0 w-full z-50 overflow-x-hidden">
 
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
@@ -135,12 +147,12 @@ export default function Navbar() {
 
       <div className="border-b" style={{ borderColor: 'rgba(247,239,230,0.08)' }}>
 
-  <div className="max-w-7xl mx-auto px-8 py-5">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
 
 
-    <div className="flex items-center justify-between">
+    <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
 
-      {/* ================= LEFT LOGO ================= */}
+      {/* ================= LEFT LOGO (DESKTOP) + MOBILE LOGO TOP ================= */}
 
       <div className="flex items-center gap-4 logo-hover">
 
@@ -149,7 +161,7 @@ export default function Navbar() {
           <img
             src={navbarData.logoUrl}
             alt="Logo"
-            className="h-20 w-auto object-cover rounded-full"
+className="h-14 sm:h-16 lg:h-20 w-auto object-cover rounded-full"
           />
 
         ) : (
@@ -178,77 +190,62 @@ export default function Navbar() {
 
       </div>
 
-      {/* ================= CENTER ================= */}
+      {/* ================= CENTER TEXT ================= */}
 
-      <div className="text-center px-6">
+      <div className="text-center px-6 flex-1 lg:flex lg:items-center lg:justify-center">
 
+        {/* Mobile-only: show the name/text under the logo */}
+        <div className="lg:hidden">
         <span
-          className="
-            block
-            uppercase
-            tracking-[0.35em]
-            text-[11px]
-            color: TOKENS.accent
-            mb-3
-          "
-        >
-          Excellence • Innovation • Success
-        </span>
+  className="block uppercase tracking-[0.35em] text-[10px] sm:text-[11px] mb-2"
+  style={{ color: TOKENS.accent }}
+>
+            Excellence • Innovation • Success
+          </span>
 
-
-        <h1
-          className="
-            bnmi-font-display
-            text-[#FBF9F4]
-            text-3xl
-            md:text-4xl
-            lg:text-5xl
-            font-bold
-            leading-tight
-          "
-        >
-          {navbarData?.topBarText || "D BELLO MAKEUP STUDIOS & ACADEMY"}
-        </h1>
-
-      </div>
-
-      {/* ================= RIGHT LOGO ================= */}
-
-      <div className="flex items-center gap-4 logo-hover">
-
-        {navbarData?.logoUrl ? (
-
-          <img
-            src={navbarData.logoUrl}
-            alt="Logo"
-            className="h-20 w-auto object-cover rounded-full"
-          />
-
-        ) : (
-
-          <div
+          <h1
             className="
-              w-20
-              h-20
-              rounded-full
-              border
-              border-[#C9A24B]/25
-              bg-white/5
-              backdrop-blur-xl
-              flex
-              items-center
-              justify-center
+              bnmi-font-display
+              text-[#FBF9F4]
+              text-xl sm:text-2xl md:text-3xl lg:text-5xl
+              font-bold
+              leading-tight
             "
           >
-            <GraduationCap
-              size={40}
-              className=""
-            />
-          </div>
+            {navbarData?.topBarText || "D BELLO MAKEUP STUDIOS & ACADEMY"}
+          </h1>
+        </div>
 
-        )}
+        {/* Desktop/tablet: keep original look (text in center) */}
+        <div className="hidden lg:block">
+          <span
+            className="
+              block
+              uppercase
+              tracking-[0.35em]
+              text-[11px]
+              color: TOKENS.accent
+              mb-3
+            "
+          >
+            Excellence • Innovation • Success
+          </span>
+
+          <h1
+            className="
+              bnmi-font-display
+              text-[#FBF9F4]
+             text-xl sm:text-2xl md:text-3xl lg:text-5xl
+              font-bold
+              leading-tight
+            "
+          >
+            {navbarData?.topBarText || "D BELLO MAKEUP STUDIOS & ACADEMY"}
+          </h1>
+        </div>
 
       </div>
+
 
     </div>
 
@@ -259,7 +256,7 @@ export default function Navbar() {
 {/* ================= MENU BAR START ================= */}
 <div className="border-b border-white/5">
 
-  <div className="max-w-7xl mx-auto px-8">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <div className="h-[78px] flex items-center justify-between">
 
@@ -373,7 +370,11 @@ export default function Navbar() {
 
 {/* ================= MOBILE MENU START ================= */}
 
-{menuOpen && (
+<div
+  className={`lg:hidden overflow-hidden transition-all duration-500 ${
+    menuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+  }`}
+>
 
   <div
     className="
@@ -445,6 +446,8 @@ export default function Navbar() {
           <button
             className="
               w-full
+              sm:w-auto
+
               py-3.5
               rounded-xl
               bg-[#C9A24B]
@@ -477,7 +480,8 @@ export default function Navbar() {
 
   </div>
 
-)}
+
+</div>
 
 </div>
 
