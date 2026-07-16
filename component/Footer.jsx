@@ -281,7 +281,7 @@ export default function Footer() {
                   text-[#F7EFE6]
                 "
               >
-                AdvanceIndiaIT
+                D BELLO MAKEUP 
               </h2>
 
               <p
@@ -388,7 +388,7 @@ export default function Footer() {
               text-[#F7EFE6]
             "
           >
-            About AdvanceindiaIT
+            About D Bello Makeup
           </h3>
 
           <ul
